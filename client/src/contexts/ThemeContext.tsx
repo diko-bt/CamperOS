@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-
-type Theme = 'light' | 'dark' | 'ocean';
+import { useUser } from './UserContext';
+import type { Theme } from '@shared/schema';
 
 interface ThemeContextType {
   theme: Theme;
@@ -10,17 +10,29 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('dashboard-theme') as Theme;
-    return stored || 'light';
-  });
+  const { currentUser, updateProfile } = useUser();
+  const [theme, setThemeState] = useState<Theme>('light');
 
+  // Sync theme with current user
+  useEffect(() => {
+    if (currentUser) {
+      setThemeState(currentUser.theme);
+    }
+  }, [currentUser?.id, currentUser?.theme]);
+
+  // Apply theme to DOM
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('light', 'dark', 'ocean');
     root.classList.add(theme);
-    localStorage.setItem('dashboard-theme', theme);
   }, [theme]);
+
+  const setTheme = async (newTheme: Theme) => {
+    if (currentUser) {
+      setThemeState(newTheme);
+      await updateProfile(currentUser.id, { theme: newTheme });
+    }
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>

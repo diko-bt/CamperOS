@@ -1,0 +1,76 @@
+[
+  {
+    "id": "82588ed0-f584-4ed1-8b36-4cbfecfc0d51",
+    "name": "Admin",
+    "role": "admin",
+    "theme": "light",
+    "layoutMode": "rail",
+    "widgets": [
+      {
+        "id": "weather",
+        "state": "active",
+        "position": 0,
+        "permission": "full"
+      },
+      {
+        "id": "calendar",
+        "state": "active",
+        "position": 1,
+        "permission": "full"
+      },
+      {
+        "id": "energy",
+        "state": "active",
+        "position": 2,
+        "permission": "full"
+      },
+      {
+        "id": "smarthome",
+        "state": "active",
+        "position": 3,
+        "permission": "full"
+      },
+      {
+        "id": "multimedia",
+        "state": "active",
+        "position": 4,
+        "permission": "full"
+      },
+      {
+        "id": "maps",
+        "state": "active",
+        "position": 5,
+        "permission": "full"
+      }
+    ],
+    "createdAt": "2025-10-07T21:59:08.113Z"
+  },
+  {
+    "name": "Test Gast",
+    "role": "guest",
+    "theme": "dark",
+    "layoutMode": "bottom",
+    "widgets": [
+      {
+        "id": "weather",
+        "state": "active",
+        "position": 0,
+        "permission": "view-only"
+      },
+      {
+        "id": "multimedia",
+        "state": "active",
+        "position": 1,
+        "permission": "view-only"
+      },
+      {
+        "id": "maps",
+        "state": "active",
+        "position": 2,
+        "permission": "view-only"
+      }
+    ],
+    "id": "7d143da6-943f-401c-a827-1d7db9c9a8c8",
+    "createdAt": "2025-10-07T22:09:20.535Z"
+  }
+]

@@ -1,8 +1,9 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Home, Lightbulb, Thermometer, Lock } from 'lucide-react';
+import { Home, Lightbulb, Thermometer, Lock, Eye } from 'lucide-react';
 import { useState } from 'react';
+import { useWidgetPermission } from '@/hooks/use-widget-permission';
 
 const mockDevices = [
   { id: 1, name: 'Woonkamer Lampen', icon: Lightbulb, status: true },
@@ -12,8 +13,14 @@ const mockDevices = [
 
 export default function SmartHomeWidget() {
   const [devices, setDevices] = useState(mockDevices);
+  const { canEdit, isReadOnly } = useWidgetPermission('smarthome');
 
   const toggleDevice = (id: number) => {
+    if (!canEdit) {
+      console.warn('View-only mode: cannot toggle devices');
+      return;
+    }
+    
     setDevices(prev => prev.map(d => 
       d.id === id ? { ...d, status: !d.status } : d
     ));
@@ -23,10 +30,16 @@ export default function SmartHomeWidget() {
     <Card className="p-6 h-full" data-testid="widget-smarthome">
       <div className="flex items-center gap-3 mb-6">
         <Home className="w-6 h-6 text-primary" />
-        <div>
+        <div className="flex-1">
           <h2 className="text-2xl font-semibold">Smart Home</h2>
           <p className="text-sm text-muted-foreground">3 apparaten actief</p>
         </div>
+        {isReadOnly && (
+          <Badge variant="outline" className="text-xs">
+            <Eye className="w-3 h-3 mr-1" />
+            Alleen-lezen
+          </Badge>
+        )}
       </div>
 
       <div className="space-y-3">
@@ -47,6 +60,7 @@ export default function SmartHomeWidget() {
                 size="sm"
                 variant={device.status ? 'default' : 'outline'}
                 onClick={() => toggleDevice(device.id)}
+                disabled={!canEdit}
                 data-testid={`toggle-${device.id}`}
               >
                 {device.status ? 'Aan' : 'Uit'}
@@ -57,10 +71,20 @@ export default function SmartHomeWidget() {
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3">
-        <Button variant="outline" className="w-full" data-testid="button-scene-relax">
+        <Button 
+          variant="outline" 
+          className="w-full" 
+          disabled={!canEdit}
+          data-testid="button-scene-relax"
+        >
           Ontspan
         </Button>
-        <Button variant="outline" className="w-full" data-testid="button-scene-away">
+        <Button 
+          variant="outline" 
+          className="w-full" 
+          disabled={!canEdit}
+          data-testid="button-scene-away"
+        >
           Weg
         </Button>
       </div>

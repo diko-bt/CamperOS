@@ -8,7 +8,9 @@ import {
   DialogTitle, 
   DialogTrigger 
 } from '@/components/ui/dialog';
-import { useWidgets, type WidgetId } from '@/contexts/WidgetContext';
+import { useWidgets } from '@/contexts/WidgetContext';
+import { useUser } from '@/contexts/UserContext';
+import type { WidgetId } from '@shared/schema';
 import { 
   Sliders, Cloud, Calendar, Battery, Home, Music, Map, 
   Film, MessageSquare, Heart, Wallet, Camera, Newspaper 
@@ -33,6 +35,7 @@ const widgetConfig: Record<WidgetId, { name: string; icon: any; category: string
 
 export default function WidgetManager() {
   const { widgets, toggleWidget } = useWidgets();
+  const { isAdmin, getWidgetPermission } = useUser();
 
   return (
     <Dialog>
@@ -46,17 +49,27 @@ export default function WidgetManager() {
           <DialogTitle>Widget Beheer</DialogTitle>
         </DialogHeader>
         
+        {!isAdmin && (
+          <div className="text-sm text-muted-foreground mb-4 p-3 bg-muted rounded-md">
+            Je hebt alleen-lezen toegang. Alleen admin kan widgets beheren.
+          </div>
+        )}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           {Object.entries(widgetConfig).map(([id, config]) => {
             const Icon = config.icon;
             const widget = widgets.get(id as WidgetId);
+            const permission = getWidgetPermission(id as WidgetId);
             const isActive = widget?.state === 'active';
+            const isHidden = permission === 'hidden';
+            const isViewOnly = permission === 'view-only';
+            const canToggle = isAdmin;
             
             return (
               <Card 
                 key={id}
-                className={`p-4 cursor-pointer hover-elevate active-elevate-2 ${isActive ? 'border-primary' : ''}`}
-                onClick={() => toggleWidget(id as WidgetId)}
+                className={`p-4 ${canToggle ? 'cursor-pointer hover-elevate active-elevate-2' : 'opacity-60'} ${isActive ? 'border-primary' : ''}`}
+                onClick={() => canToggle && toggleWidget(id as WidgetId)}
                 data-testid={`widget-card-${id}`}
               >
                 <div className="flex items-center justify-between">
@@ -69,9 +82,21 @@ export default function WidgetManager() {
                       <p className="text-xs text-muted-foreground">{config.category}</p>
                     </div>
                   </div>
-                  <Badge variant={isActive ? 'default' : 'secondary'}>
-                    {isActive ? 'Actief' : 'Uit'}
-                  </Badge>
+                  <div className="flex flex-col items-end gap-1">
+                    <Badge variant={isActive ? 'default' : 'secondary'}>
+                      {isActive ? 'Actief' : 'Uit'}
+                    </Badge>
+                    {isViewOnly && (
+                      <Badge variant="outline" className="text-xs">
+                        Alleen-lezen
+                      </Badge>
+                    )}
+                    {isHidden && (
+                      <Badge variant="outline" className="text-xs">
+                        Verborgen
+                      </Badge>
+                    )}
+                  </div>
                 </div>
               </Card>
             );
