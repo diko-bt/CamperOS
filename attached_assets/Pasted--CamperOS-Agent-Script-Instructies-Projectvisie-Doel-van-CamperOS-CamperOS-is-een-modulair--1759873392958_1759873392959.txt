@@ -1,0 +1,96 @@
+🧾 CamperOS Agent Script – Instructies & Projectvisie
+🎯 Doel van CamperOS
+CamperOS is een modulair dashboard voor campers en slimme voertuigen, ontworpen voor offline gebruik, lokale opslag, en persoonlijke interactie. Het draait op low-power hardware en is geoptimaliseerd voor touchscreens. De interface is intuïtief, uitbreidbaar en draait volledig lokaal — inclusief AI-functionaliteit.
+
+🧱 Technische Stack
+Frontend: React + Vite + TypeScript
+
+Styling: TailwindCSS, themasysteem (licht/donker/ocean)
+
+Backend: Node/Express (optioneel), lokale opslag via JSON of SQLite
+
+AI-integratie: Ollama/Flowise lokaal, optioneel Qdrant voor vectorgeheugen
+
+Data: Wordt opgeslagen op lokale SSD, per gebruiker/profiel
+
+🧩 Modules (Widgets)
+Elke widget is een zelfstandige component met eigen logica en UI. Voorbeelden:
+
+Weer: OpenWeatherMap API, swipebare kaarten, grafiek
+
+Agenda: Dag/maandweergave, afspraken, ritten
+
+Energiebeheer: Accu/solar, verbruik/opwek, waarschuwingen
+
+Multimedia: Offline playlists, mini-player
+
+Kaarten: Navigatie, routeplanning
+
+Gezondheid: Hartslag, slaap, HRV
+
+Smart Home: Scenes, IoT-integratie
+
+AI Buddy: OCR, voice commands, contextuele suggesties
+
+Widgets worden beheerd via de Widget Manager met drag-and-drop en statusbeheer.
+
+🧠 Reisassistent
+De reisassistent combineert meerdere modules:
+
+Routeplanning met CO₂-bewuste routes
+
+Agenda-integratie voor stops en afspraken
+
+Voertuigstatus (accu, water, onderhoud)
+
+Weersadvies langs route
+
+Contextuele meldingen (“Je nadert een tankstation”)
+
+Voice control en OCR voor handsfree interactie
+
+👥 Gebruikersprofielen
+CamperOS ondersteunt meerdere gebruikers:
+
+Admin: Volledige toegang tot instellingen en widgets
+
+Gast: Alleen-lezen of beperkte interactie
+
+Gezin: Gedeeld profiel met gezamenlijke agenda/media
+
+Profielkeuze bij opstart via avatar-selector
+
+Persoonlijke voorkeuren: thema, layout, widgets
+
+Rechtencontrole per widget
+
+📐 Layouts
+Rail: Sidebar links/rechts
+
+Bottom Bar: Mobielvriendelijk
+
+Slider: Horizontale carrousel met 5 grote tegels
+
+Interface is touch-vriendelijk, responsief, en lichtgewicht.
+
+📌 Taken voor de Agent
+Begrijp de componentstructuur en layoutlogica
+
+Bouw of verbeter widgets volgens specificaties
+
+Implementeer gebruikersprofielen met rechtenbeheer
+
+Zorg voor lokale opslag op SSD (JSON/SQLite)
+
+Integreer AI-functionaliteit lokaal (Ollama/Qdrant)
+
+Test op low-power hardware en touchscreens
+
+✅ Verwachtingen
+Code moet modulair, schaalbaar en goed gedocumenteerd zijn
+
+UI moet intuïtief en snel reageren
+
+Geen afhankelijkheid van externe cloudservices
+
+Privacy en offline gebruik staan centraal
